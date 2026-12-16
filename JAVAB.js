@@ -4,16 +4,13 @@
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
 const FECHA_BODA = '2027-03-20T18:30:00-04:00';
-// Número de WhatsApp que recibe las confirmaciones (solo dígitos, con código de país).
-// Ejemplo: '18095551234'. Si queda vacío, el formulario solo muestra el mensaje de gracias.
-const RSVP_WHATSAPP = '';
+// Nombre por invitado y confirmación: panel Invitavale (invitavale-rsvp.js, data-iv-evento en <body>).
 const UBICACIONES = {
     ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo
     reception: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8'
 };
 
 let isPlaying = false;
-let pasesMax = 0;
 
 // ---------- Intro: el sobre se abre y se queda como el sobre de la portada ----------
 function setupIntroEnvelope() {
@@ -172,81 +169,6 @@ function initializeCalendar() {
     cal.innerHTML = html;
 }
 
-// ---------- Invitados / pases desde el enlace ----------
-// Formatos: ?invitados=Juan Arias,Yerianny Arias   ·   ?familia=Arias&pases=4   ·   ?pases=2
-function initializeGuests() {
-    const params = new URLSearchParams(window.location.search);
-    const invitados = (params.get('invitados') || '').split(',').map(function (n) { return n.trim(); }).filter(Boolean);
-    const familia = (params.get('familia') || '').trim();
-    let pases = parseInt(params.get('pases'), 10);
-    if (!(pases > 0)) pases = invitados.length || 0;
-    if (!pases) return;
-
-    pasesMax = pases;
-    document.getElementById('pasesNum').textContent = pases;
-    document.getElementById('pasesArco').hidden = false;
-    if (pases === 1) document.querySelector('.ip-pie').textContent = 'Lugar en su honor';
-
-    const nombres = invitados.length ? invitados.join(' · ') : (familia ? 'Familia ' + familia : '');
-    if (nombres) {
-        const el = document.getElementById('pasesNombres');
-        el.textContent = nombres;
-        el.hidden = false;
-        const nombreInput = document.getElementById('rNombre');
-        if (nombreInput && !nombreInput.value) nombreInput.value = invitados[0] || ('Familia ' + familia);
-    }
-    const personas = document.getElementById('rPersonas');
-    if (personas) {
-        personas.max = pases;
-        personas.placeholder = '(Máximo ' + pases + (pases === 1 ? ' persona)' : ' personas)');
-    }
-}
-
-// ---------- Confirmación de asistencia ----------
-function initializeRSVP() {
-    const form = document.getElementById('rsvpForm');
-    if (!form) return;
-    const asiste = document.getElementById('rAsiste');
-    const campoPersonas = document.getElementById('campoPersonas');
-    const error = document.getElementById('rsvpError');
-    asiste.addEventListener('change', function () {
-        campoPersonas.classList.toggle('is-hidden', asiste.value === 'no');
-    });
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        error.textContent = '';
-        const nombre = document.getElementById('rNombre').value.trim();
-        const tel = document.getElementById('rTel').value.trim();
-        const va = asiste.value === 'si';
-        const personas = parseInt(document.getElementById('rPersonas').value, 10);
-        const mensaje = document.getElementById('rMensaje').value.trim();
-
-        if (!nombre) { error.textContent = 'Por favor escribe tu nombre.'; return; }
-        if (va && !(personas > 0)) { error.textContent = 'Indica cuántas personas asistirán.'; return; }
-        if (va && pasesMax && personas > pasesMax) {
-            error.textContent = 'Tienes ' + pasesMax + (pasesMax === 1 ? ' lugar reservado.' : ' lugares reservados.');
-            return;
-        }
-
-        const lineas = [
-            '*Confirmación de asistencia · Boda Yajaira & David*',
-            'Nombre: ' + nombre,
-            tel ? 'Teléfono: ' + tel : '',
-            va ? '✅ Sí asistiré · Personas: ' + personas : '❌ No podré asistir',
-            mensaje ? 'Mensaje: ' + mensaje : ''
-        ].filter(Boolean).join('\n');
-
-        if (RSVP_WHATSAPP) {
-            window.open('https://wa.me/' + RSVP_WHATSAPP + '?text=' + encodeURIComponent(lineas), '_blank', 'noopener');
-        }
-        showToast(va ? '¡Gracias por confirmar! Te esperamos.' : 'Gracias por avisarnos. ¡Te extrañaremos!');
-        form.reset();
-        campoPersonas.classList.remove('is-hidden');
-        cerrarRsvp();
-    });
-}
-
 // ---------- Ventana del formulario ("Confirmar aquí") ----------
 function abrirRsvp() {
     const m = document.getElementById('rsvpModal');
@@ -322,8 +244,6 @@ function showToast(msg) {
 document.addEventListener('DOMContentLoaded', function () {
     initializeCountdown();
     initializeCalendar();
-    initializeGuests();
-    initializeRSVP();
     initializeRsvpModal();
     initializeCopy();
     setupIntroEnvelope();
