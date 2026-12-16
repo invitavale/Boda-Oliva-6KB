@@ -1,5 +1,5 @@
 /* =========================================================
-   Boda Lucía & Héctor — diseño verde oliva (toile + papel)
+   Boda Yajaira & David — diseño verde oliva (toile + papel)
    ========================================================= */
 :root {
     --oliva: #5C6A3A;
@@ -329,7 +329,20 @@ p { margin: 0; }
 .c-num span { font-size: .62rem; color: var(--oro); margin-left: .2rem; }
 .hf-regalo { width: 21%; left: 79%; bottom: -1.6rem; transform: rotate(-20deg); }
 
-/* 9. Confirmar asistencia: arco con tarjeta encima y sello abajo */
+/* 9. Álbum compartido */
+.sec-album { margin: 1rem 0 3.4rem; }
+.papel-album { width: 74%; margin: 0 auto; padding-top: .8rem; padding-bottom: 1rem; }
+.a-ico { width: 34px; margin: 0 auto .3rem; fill: none; stroke: var(--oliva); stroke-width: 1.5; stroke-linejoin: round; }
+.a-script { font-family: var(--names); font-size: 1.45rem; line-height: 1.15; color: var(--oliva); margin: .2rem 0 .4rem; }
+.papel-album .tit-grande { font-size: 1.2rem; white-space: nowrap; }
+.a-texto { font-size: .9rem; line-height: 1.35; color: var(--gris); }
+.a-qr { width: 58%; margin: .8rem auto .9rem; padding: 6px; background: #FBFAF6; border: 1px solid #B0893A; box-shadow: 0 0 0 3px #FBFAF6, 0 0 0 4px rgba(176,137,58,.5); }
+.a-qr img { width: 100%; height: auto; }
+.a-btn { text-decoration: underline; }
+.sb-album { width: 15%; left: 6%; top: -1.2rem; z-index: 4; }
+.hf-album { width: 19%; right: 3%; bottom: -1.8rem; transform: rotate(-24deg); animation-delay: -3.6s; }
+
+/* 10. Confirmar asistencia: arco con tarjeta encima y sello abajo */
 .sec-asistencia { margin-bottom: 1.6rem; }
 .rsvp-arco { position: relative; width: 69%; margin: 0 auto; }
 .papel-rsvp .tit-caps { font-size: .8rem; letter-spacing: .04em; white-space: nowrap; }
@@ -361,8 +374,8 @@ p { margin: 0; }
 
 /* Pie */
 .pie { text-align: center; padding: .6rem 0 3rem; }
-.pie-nombres { font-family: var(--names); font-size: 2.2rem; color: var(--negro); }
-.pie-fecha { font-family: var(--caps); letter-spacing: .3em; color: var(--gris); }
+.pie-nombres { font-family: var(--names); font-size: 2.4rem; color: #1F1F1C; text-shadow: 0 0 10px rgba(225,220,212,.95), 0 0 20px rgba(225,220,212,.9); }
+.pie-fecha { display: inline-block; font-family: var(--caps); font-size: 1.15rem; font-weight: 600; letter-spacing: .25em; color: #1F1F1C; background: rgba(247,245,239,.85); padding: .2rem .9rem .2rem 1.15rem; border-radius: 999px; }
 
 /* Toast */
 .toast {

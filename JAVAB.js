@@ -1,16 +1,15 @@
 /* =========================================================
-   Boda Lucía & Héctor — lógica de la invitación
+   Boda Yajaira & David — lógica de la invitación
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-02-13T17:00:00-04:00';
+const FECHA_BODA = '2027-03-20T18:30:00-04:00';
 // Número de WhatsApp que recibe las confirmaciones (solo dígitos, con código de país).
 // Ejemplo: '18095551234'. Si queda vacío, el formulario solo muestra el mensaje de gracias.
 const RSVP_WHATSAPP = '';
 const UBICACIONES = {
-    // PENDIENTE: enlaces reales de Google Maps
-    ceremony: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros',
-    reception: 'https://www.google.com/maps/search/?api=1&query=Santiago+de+los+Caballeros'
+    ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo
+    reception: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8'
 };
 
 let isPlaying = false;
@@ -231,7 +230,7 @@ function initializeRSVP() {
         }
 
         const lineas = [
-            '*Confirmación de asistencia · Boda Lucía & Héctor*',
+            '*Confirmación de asistencia · Boda Yajaira & David*',
             'Nombre: ' + nombre,
             tel ? 'Teléfono: ' + tel : '',
             va ? '✅ Sí asistiré · Personas: ' + personas : '❌ No podré asistir',
