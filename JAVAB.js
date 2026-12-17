@@ -1,14 +1,13 @@
 /* =========================================================
-   Boda Yamilet & Diego (demo) — lógica de la invitación
+   Boda Yajaira & David — lógica de la invitación
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-09-18T18:00:00-04:00';
+const FECHA_BODA = '2027-03-20T18:30:00-04:00';
 // Nombre por invitado y confirmación: panel Invitavale (invitavale-rsvp.js, data-iv-evento en <body>).
 const UBICACIONES = {
-    // EDITAR: enlace de Google Maps del lugar (ejemplo)
-    ceremony: 'https://www.google.com/maps/search/?api=1&query=Santo+Domingo',
-    reception: 'https://www.google.com/maps/search/?api=1&query=Santo+Domingo'
+    ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo
+    reception: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8'
 };
 
 let isPlaying = false;
