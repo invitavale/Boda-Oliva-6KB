@@ -452,17 +452,26 @@ p { margin: 0; }
 }
 .intro.is-leaving .sobre { filter: none; }
 
-/* Confirmación con el panel Invitavale */
-#iv-rsvp {
-    --iv-acento: #5F6D45;
-    --iv-texto: #2E2E2A;
-    --iv-suave: rgba(46,46,42,.6);
-    --iv-borde: rgba(46,46,42,.2);
-    --iv-fondo: #FBFAF6;
-    --iv-radio: 6px;
-    margin-top: .6rem; text-align: center; font-family: var(--serif);
+/* Confirmación (panel de Invitavale) */
+.rsvp-tit { margin-top: .4rem; }
+.rsvp-modal .rsvp-hoja { filter: drop-shadow(0 8px 10px rgba(40, 40, 35, .3)); font-variant-numeric: lining-nums; }
+.rsvp-hoja .rsvp-cerrar { top: 0; right: 0; width: 36px; height: 36px; padding: 0; z-index: 2; }
+#iv-confirmar { --iv-acento: #5F6D45; --iv-suave: #5b5b54; --iv-borde: rgba(46,46,42,.3); --iv-fondo: #FBFAF6; --iv-radio: 6px; --iv-titulo: var(--caps); margin-top: .5rem; font-family: var(--serif); color: var(--negro); }
+#iv-confirmar .iv-btn { font-family: var(--caps); letter-spacing: .06em; }
+
+@media (min-width: 440px) { .papel-nombres { padding-bottom: 2.6rem; } }
+
+/* Invitado en la entrada */
+.intro.con-invitado .ic-pases[hidden] { display: block; visibility: hidden; }
+.intro.con-invitado .ic-pases { min-height: 8.9rem; animation: ip-entra .8s ease both; }
+@keyframes ip-entra { from { opacity: 0; } }
+.ic-pases { width: 100%; margin-top: 1rem; }
+.ip-nombres { font-family: var(--names); font-size: 2.1rem; line-height: 1.15; margin: 0 0 .35rem; color: #2E2E2A; text-wrap: balance; overflow-wrap: anywhere; }
+.nombre-largo .ip-nombres { font-size: 1.7rem; }
+.ip-num { display: block; width: max-content; min-width: 2.6rem; margin: .25rem auto; padding: 0 .7rem; font-size: 1.5rem; line-height: 1.5; font-variant-numeric: lining-nums; }
+@media (max-height: 740px) {
+    .con-invitado .sobre { width: min(62vw, 250px); }
+    .con-invitado .ic-hoja { width: 16%; }
+    .con-invitado .intro-card { padding-top: 1rem; padding-bottom: 1rem; }
+    .con-invitado .ic-pases, .con-invitado .ic-hint { margin-top: .55rem; }
 }
-#iv-rsvp .iv-btn { font-family: var(--caps); letter-spacing: .08em; }
-.ip-num { padding: 0 .8rem; min-width: 0; }
-.ip-num span:empty::before { content: '—'; }
-.ip-nombres { font-family: var(--names); font-size: 1.9rem; line-height: 1.1; margin: .1rem 0 .4rem; color: #2E2E2A; }

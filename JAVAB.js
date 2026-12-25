@@ -3,8 +3,8 @@
    ========================================================= */
 
 // ---------- CONFIGURACIÓN (editar para cada boda) ----------
-const FECHA_BODA = '2027-03-20T18:30:00-04:00';
-// Nombre por invitado y confirmación: panel Invitavale (invitavale-rsvp.js, data-iv-evento en <body>).
+const FECHA_BODA = document.body.dataset.ivFecha; // la fecha va en <body data-iv-fecha>
+// Nombre por invitado y confirmación: panel nuevo de Invitavale (v2/assets/invitacion.js).
 const UBICACIONES = {
     ceremony: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8',   // Hyatt Centric, Santo Domingo
     reception: 'https://maps.app.goo.gl/8ySvzNhiZj94DKgK8'
@@ -56,6 +56,19 @@ function setupIntroEnvelope() {
     overlay.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(); });
     overlay.tabIndex = 0;
 }
+
+// ---------- Invitado en la entrada (panel de Invitavale) ----------
+// Con enlace personal se guarda el espacio desde el principio, para que el sobre no brinque al llegar el nombre.
+if (/[?&]i=[^&]/.test(location.search)) document.getElementById('introOverlay').classList.add('con-invitado');
+document.addEventListener('invitavale:listo', function (e) {
+    const intro = document.getElementById('introOverlay');
+    if (!e.detail) { if (intro) intro.classList.remove('con-invitado'); return; }
+    if (!intro) return;
+    const n = e.detail.lugares;
+    document.getElementById('ipNum').textContent = n;
+    document.getElementById('ipPie').textContent = (n === 1 ? 'lugar' : 'lugares') + ' en su honor';
+    if (e.detail.nombre.length > 24) intro.classList.add('nombre-largo');
+});
 
 // ---------- Parallax suave de los adornos al hacer scroll ----------
 function setupParallax() {
